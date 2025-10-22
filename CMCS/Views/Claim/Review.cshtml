@@ -1,0 +1,46 @@
+﻿@model IEnumerable<CMCS.Models.Claim>
+@{
+    ViewData["Title"] = "Review Claims";
+}
+
+<h2>Review Claims</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Lecturer</th>
+        <th>Hours</th>
+        <th>Rate</th>
+        <th>Notes</th>
+        <th>Document</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var claim in Model)
+    {
+        <tr>
+            <td>@claim.Id</td>
+            <td>@claim.UserId</td>
+            <td>@claim.HoursWorked</td>
+            <td>@claim.HourlyRate</td>
+            <td>@claim.Notes</td>
+            <td>
+                @if (!string.IsNullOrEmpty(claim.DocumentPath))
+                {
+                    <a href="@claim.DocumentPath" target="_blank">View</a>
+                }
+            </td>
+            <td>@claim.Status</td>
+            <td>
+                <form asp-action="Approve" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@claim.Id" />
+                    <button type="submit">Approve</button>
+                </form>
+                <form asp-action="Reject" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@claim.Id" />
+                    <button type="submit">Reject</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

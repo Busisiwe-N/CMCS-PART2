@@ -1,0 +1,31 @@
+﻿@model CMCS.Models.Claim
+@{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<h2>Submit Claim</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form asp-action="Submit" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Hours Worked</label>
+        <input asp-for="HoursWorked" />
+    </div>
+    <div>
+        <label>Hourly Rate</label>
+        <input asp-for="HourlyRate" />
+    </div>
+    <div>
+        <label>Notes</label>
+        <textarea asp-for="Notes"></textarea>
+    </div>
+    <div>
+        <label>Upload Document (.pdf, .docx, .xlsx)</label>
+        <input type="file" name="file" />
+    </div>
+    <button type="submit">Submit</button>
+</form>
